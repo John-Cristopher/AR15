@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR-15 | A Evolução da Balística</title>
+    <link rel="icon" href="favicon/escuro/apple-touch-icon.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="bg-zinc-950 text-zinc-100 selection:bg-[#c2a27b] selection:text-black">
+
+    <!-- ⚡ NAVBAR -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <h1 class="font-black text-2xl tracking-tighter text-[#c2a27b]">AR-15</h1>
+
+            <ul id="nav-menu"
+                class="hidden md:flex absolute md:static top-20 left-0 w-full md:w-auto bg-black/95 md:bg-transparent flex-col md:flex-row gap-8 p-6 md:p-0 text-sm font-medium uppercase tracking-widest text-zinc-400 border-b border-zinc-800 md:border-none">
+                <li><a href="#overview" class="hover:text-[#c2a27b] transition-colors nav-underline">Visão Geral</a>
+                </li>
+                <li><a href="#history" class="hover:text-[#c2a27b] transition-colors nav-underline">História</a></li>
+                <li><a href="#features" class="hover:text-[#c2a27b] transition-colors nav-underline">Características</a>
+                </li>
+                <li class="relative group">
+                    <button class="hover:text-[#c2a27b] transition-colors flex items-center gap-2">
+                        Avançado
+                        <svg class="w-4 h-4 group-hover:rotate-180 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </button>
+                    <ul
+                        class="absolute left-0 mt-0 w-48 bg-black/95 md:bg-zinc-900 border border-zinc-800 rounded-lg shadow-lg hidden group-hover:flex flex-col md:opacity-0 md:invisible md:group-hover:opacity-100 md:group-hover:visible md:transition-all">
+                        <li><a href="#stats"
+                                class="block px-4 py-3 hover:bg-zinc-800 hover:text-[#c2a27b] transition-colors nav-underline first:rounded-t-lg">Estatísticas</a>
+                        </li>
+                        <li><a href="#specs"
+                                class="block px-4 py-3 hover:bg-zinc-800 hover:text-[#c2a27b] transition-colors nav-underline">Comparativo</a>
+                        </li>
+                        <li><a href="#variants"
+                                class="block px-4 py-3 hover:bg-zinc-800 hover:text-[#c2a27b] transition-colors nav-underline">Variantes</a>
+                        </li>
+                        <li><a href="#modifications"
+                                class="block px-4 py-3 hover:bg-zinc-800 hover:text-[#c2a27b] transition-colors nav-underline">Modificações</a>
+                        </li>
+                        <li><a href="#manufacturers"
+                                class="block px-4 py-3 hover:bg-zinc-800 hover:text-[#c2a27b] transition-colors nav-underline last:rounded-b-lg">Fabricantes</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" class="p-2 text-[#c2a27b] hover:bg-zinc-800/20 rounded-lg transition-colors">
+                    <i data-lucide="sun" class="sun-icon w-5 h-5"></i>
+                    <i data-lucide="moon" class="moon-icon w-5 h-5 hidden"></i>
+                </button>
+                <button id="menu-toggle" class="md:hidden text-zinc-400 focus:outline-none">
+                    <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🟩 1. HERO -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <video autoplay loop muted playsinline
+                class="w-full h-full object-cover opacity-40 transition-transform duration-100 ease-out scale-110">
+                <source src="assets/img/Ar15_showcase.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/50"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <h1 class="text-7xl md:text-9xl font-black tracking-tighter mb-4 animate-fade-in">AR-15</h1>
+            <p class="text-xl md:text-2xl text-zinc-300 font-light mb-8 max-w-2xl mx-auto">
+                A Evolução da Balística Moderna. <span class="text-[#c2a27b] font-semibold">Versatilidade Incomparável,
+                    Precisão Absoluta.</span>
+            </p>
+            <a href="#overview"
+                class="btn-filler inline-block border-2 border-[#c2a27b] text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-lg shadow-[#5d4d37]/40">
+                <span>Explorar detalhes</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 🟦 2. VISÃO GERAL -->
+    <section id="overview" class="py-24 px-6 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="section-subtitle">Visão Geral</h2>
+                <h3 class="text-4xl font-bold mb-6 italic uppercase">Redefinindo o Armamento Leve</h3>
+                <div class="space-y-6 text-zinc-400 leading-relaxed text-lg">
+                    <p>O AR-15 é muito mais que um rifle; é uma plataforma modular que revolucionou o design de
+                        armamentos no século XX.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3"><span class="text-[#c2a27b]"><i data-lucide="check-circle"
+                                    class="w-5 h-5"></i></span> <span>Desenvolvido para
+                                ser leve e extremamente ergonômico.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-[#c2a27b]"><i data-lucide="check-circle"
+                                    class="w-5 h-5"></i></span> <span>Famoso por sua
+                                modularidade quase infinita.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-[#c2a27b]"><i data-lucide="check-circle"
+                                    class="w-5 h-5"></i></span> <span>A base para os
+                                fuzis M16 e M4 de serviço militar.</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+                <img src="assets/img/ar15_back.jpg" alt="Detalhe técnico" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟨 3. HISTÓRIA (Timeline) -->
+    <section id="history" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-subtitle text-center mb-12">Linha do Tempo
+            </h2>
+
+            <div class="relative" id="timeline-wrapper">
+                <!-- Linha de fundo (Track) -->
+                <div class="absolute left-0 top-0 bottom-0 w-0.5 bg-zinc-800"></div>
+
+                <!-- Linha de progresso ativa -->
+                <div id="timeline-progress"
+                    class="absolute left-0 top-0 w-0.5 bg-[#c2a27b] transition-all duration-75 ease-out"
+                    style="height: 0%"></div>
+
+                <!-- Bolinha seguidora -->
+                <div id="timeline-dot"
+                    class="absolute left-[-7px] top-0 w-4 h-4 rounded-full bg-[#c2a27b] shadow-[0_0_15px_rgba(194,162,123,0.8)] opacity-0 transition-all duration-75 ease-out z-10">
+                </div>
+
+                <div class="space-y-16">
+                    <!-- Item 1 -->
+                    <div
+                        class="flex flex-col md:flex-row gap-6 pl-8 relative timeline-item transition-all duration-500 cursor-default">
+                        <span class="year text-zinc-500 font-black text-xl transition-colors">1950s</span>
+                        <div>
+                            <h4 class="title text-xl font-bold mb-2 transition-colors">Origem com
+                                Eugene
+                                Stoner</h4>
+                            <p class="text-zinc-400 italic">O design original da ArmaLite focado em materiais leves como
+                                alumínio e polímeros.</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div
+                        class="flex flex-col md:flex-row gap-6 pl-8 relative timeline-item transition-all duration-500 cursor-default">
+                        <span class="year text-zinc-500 font-black text-xl transition-colors">1960s</span>
+                        <div>
+                            <h4 class="title text-xl font-bold mb-2 transition-colors">Adoção Militar
+                                (M16)
+                            </h4>
+                            <p class="text-zinc-400 italic">O governo dos EUA adota a plataforma para uso na Guerra do
+                                Vietnã.</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div
+                        class="flex flex-col md:flex-row gap-6 pl-8 relative timeline-item transition-all duration-500 cursor-default">
+                        <span class="year text-zinc-500 font-black text-xl transition-colors">Hoje</span>
+                        <div>
+                            <h4 class="title text-xl font-bold mb-2 transition-colors">Evolução Moderna
+                                (M4)</h4>
+                            <p class="text-zinc-400 italic">Transformação na carabina compacta M4, padrão atual de
+                                excelência tática.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟥 4. CARACTERÍSTICAS -->
+    <section id="features" class="py-24 bg-zinc-900/50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+            <h2 class="section-subtitle mb-2">Especificações Técnicas</h2>
+            <h3 class="section-title">DNA da Plataforma</h3>
+        </div>
+
+        <!-- Container do Carrossel Infinito -->
+        <div class="relative flex overflow-hidden py-10">
+            <div id="features-track" class="flex gap-8 animate-infinite-scroll ">
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="settings"></i></div>
+                    <h4 class="card-title-tactical">Sistema de Gases</h4>
+                    <p class="card-description">Impacto direto que reduz o peso total e simplifica as partes móveis para
+                        maior agilidade.</p>
+                </div>
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="layers"></i></div>
+                    <h4 class="card-title-tactical">Modularidade</h4>
+                    <p class="card-description">Arquitetura aberta que permite a troca instantânea de uppers para
+                        diferentes calibres.</p>
+                </div>
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="shield"></i></div>
+                    <h4 class="card-title-tactical">Materiais Premium</h4>
+                    <p class="card-description">Construído em Alumínio 7075-T6 forjado, o mesmo padrão utilizado na
+                        indústria aeroespacial.</p>
+                </div>
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="crosshair"></i></div>
+                    <h4 class="card-title-tactical">Cano Free-Float</h4>
+                    <p class="card-description">Design que evita o contato do guarda-mão com o cano, garantindo
+                        harmônicos de tiro consistentes.</p>
+                </div>
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="hand"></i></div>
+                    <h4 class="card-title-tactical">Ergonomia Adaptativa</h4>
+                    <p class="card-description">Ponto de equilíbrio centralizado e controles ambidestros para operação
+                        em alta pressão.</p>
+                </div>
+                <div class="w-[350px] flex-shrink-0 card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="wrench"></i></div>
+                    <h4 class="card-title-tactical">Manutenção Ágil</h4>
+                    <p class="card-description">Sistema de pinos imperdíveis que permite limpeza completa em condições
+                        de campo sem ferramentas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📊 5. ESTATÍSTICAS ANIMADAS (Simplificado) -->
+    <section id="stats" class="py-20 px-6 bg-black">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center p-6 border-l border-[#5d4d37] group">
+                <span class="block text-4xl md:text-5xl font-black text-[#c2a27b] mb-2 count-up"
+                    data-target="35">0</span>
+                <span
+                    class="text-xs uppercase tracking-[0.3em] text-zinc-500 group-hover:text-zinc-300 transition-colors">Milhões
+                    de Unidades</span>
+            </div>
+            <div class="text-center p-6 border-l border-[#5d4d37] group">
+                <span class="block text-4xl md:text-5xl font-black text-[#c2a27b] mb-2 count-up"
+                    data-target="100">0</span>
+                <span
+                    class="text-xs uppercase tracking-[0.3em] text-zinc-500 group-hover:text-zinc-300 transition-colors">Fabricantes
+                    Globais</span>
+            </div>
+            <div class="text-center p-6 border-l border-[#5d4d37] group">
+                <span class="block text-4xl md:text-5xl font-black text-[#c2a27b] mb-2 count-up"
+                    data-target="50">0</span>
+                <span
+                    class="text-xs uppercase tracking-[0.3em] text-zinc-500 group-hover:text-zinc-300 transition-colors">Países
+                    em Operação</span>
+            </div>
+            <div class="text-center p-6 border-l border-r border-[#5d4d37] group">
+                <span
+                    class="block text-4xl md:text-5xl font-black text-[#c2a27b] mb-2 tracking-tighter uppercase">Inf</span>
+                <span
+                    class="text-xs uppercase tracking-[0.3em] text-zinc-500 group-hover:text-zinc-300 transition-colors">Modularidade</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟪 6. ESPECIFICAÇÕES COMPARATIVAS -->
+    <section id="specs" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center uppercase italic">Análise Comparativa</h2>
+            <div class="overflow-x-auto rounded-xl border border-zinc-800 shadow-2xl">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead class="bg-zinc-900 text-[#c2a27b] uppercase text-[10px] tracking-[0.2em]">
+                        <tr>
+                            <th class="p-5 border-b border-zinc-800">Recurso</th>
+                            <th class="p-5 border-b border-zinc-800">M16A4 (Rifle)</th>
+                            <th class="p-5 border-b border-zinc-800 bg-[#c2a27b]/5">M4A1 (Carbine)</th>
+                            <th class="p-5 border-b border-zinc-800">AR-15 (Civilian)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-900 text-sm">
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="p-4 font-bold text-zinc-400">Calibre</td>
+                            <td class="p-4">5.56 × 45mm NATO / .223 Rem</td>
+                            <td class="p-4 bg-[#c2a27b]/5">5.56 × 45mm NATO</td>
+                            <td class="p-4">.223 Remington / 5.56mm</td>
+                        </tr>
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="p-4 font-bold text-zinc-400">Modo de Fogo</td>
+                            <td class="p-4">Semi / Burst (3 tiros)</td>
+                            <td class="p-4 bg-[#c2a27b]/5">Semi / Full-Auto</td>
+                            <td class="p-4 text-red-500/80">Semi-Automático</td>
+                        </tr>
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="p-4 font-bold text-zinc-400">Cano</td>
+                            <td class="p-4">20 polegadas (508mm)</td>
+                            <td class="p-4 bg-[#c2a27b]/5">14.5 polegadas (368mm)</td>
+                            <td class="p-4">16+ polegadas (Padrão)</td>
+                        </tr>
+                        <tr class="hover:bg-zinc-900/30 transition-colors">
+                            <td class="p-4 font-bold text-zinc-400">Aplicação</td>
+                            <td class="p-4 text-zinc-500 tracking-wider">Infantaria Convencional</td>
+                            <td class="p-4 bg-[#c2a27b]/5 text-zinc-500 tracking-wider">Ops. Especiais / CQB</td>
+                            <td class="p-4 text-zinc-500 tracking-wider">Esporte / Defesa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟫 7. VARIANTES -->
+    <section id="variants" class="py-24 px-6 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center italic uppercase">Principais Variantes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Variante 1 -->
+                <div
+                    class="overflow-hidden rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#c2a27b] transition-all group">
+                    <div class="h-48 overflow-hidden bg-zinc-900">
+                        <img src="assets/img/m16a4.jpg" alt="M16A4"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-[#c2a27b] font-bold tracking-widest uppercase">Full Size</span>
+                        <h5 class="font-bold text-xl mb-2">Colt M16</h5>
+                        <p class="text-zinc-400 text-sm italic leading-relaxed">O rifle de infantaria padrão que definiu
+                            gerações de combate.</p>
+                    </div>
+                </div>
+                <!-- Variante 2 -->
+                <div
+                    class="overflow-hidden rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#c2a27b] transition-all group">
+                    <div class="h-48 overflow-hidden bg-zinc-900">
+                        <img src="assets/img/true_m4a1.jpg" alt="M4A1"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-[#c2a27b] font-bold tracking-widest uppercase">Carbine</span>
+                        <h5 class="font-bold text-xl mb-2">M4 Carbine</h5>
+                        <p class="text-zinc-400 text-sm italic leading-relaxed">Versão compacta com cano encurtado,
+                            ideal para operações especiais e CQB.</p>
+                    </div>
+                </div>
+                <!-- Variante 3 -->
+                <div
+                    class="overflow-hidden rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#c2a27b] transition-all group">
+                    <div class="h-48 overflow-hidden bg-zinc-900">
+                        <img src="assets/img/ar15_optic.jpg" alt="AR-15"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] text-[#c2a27b] font-bold tracking-widest uppercase">Sporting</span>
+                        <h5 class="font-bold text-xl mb-2">Versões Civis</h5>
+                        <p class="text-zinc-400 text-sm italic leading-relaxed">Configurações semi-automáticas focadas
+                            em tiro esportivo e defesa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟪 7. MODIFICAÇÕES E PERSONALIZAÇÕES -->
+    <section id="modifications" class="py-24 px-6 bg-zinc-900/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-subtitle text-center">Personalização</h2>
+            <h3 class="section-title text-center">Modificações Populares</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 blur-group">
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="target"></i></div>
+                    <h4 class="card-title-tactical">Canos de Precisão</h4>
+                    <p class="text-zinc-400 mb-4">Canos de aço inoxidável ou cromo-molibdênio com diferentes perfis e
+                        comprimentos para otimizar precisão e velocidade.</p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• Canos flutuantes para melhor precisão</li>
+                        <li>• Comprimentos: 20" (Rifle), 16" (Carbine), 11.5" (SBR)</li>
+                        <li>• Roscas para supressores</li>
+                    </ul>
+                </div>
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="eye"></i></div>
+                    <h4 class="card-title-tactical">Ópticas e Miras</h4>
+                    <p class="text-zinc-400 mb-4">Sistemas de sights variados para diferentes distâncias e aplicações
+                        táticas.</p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• ACOG (Telescópica 4x)</li>
+                        <li>• Red Dot (Aimpoint, EOTech)</li>
+                        <li>• Iron Sights mecânicas</li>
+                        <li>• Miras night vision (NVG)</li>
+                    </ul>
+                </div>
+
+                <!-- Modificação 3 -->
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="sliders"></i></div>
+                    <h4 class="card-title-tactical">Sistemas de Controle</h4>
+                    <p class="text-zinc-400 mb-4">Componentes para melhoria ergonômica e controle sem perder
+                        modularidade.</p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• Gatilhos de precisão (match triggers)</li>
+                        <li>• Coronhas ajustáveis (6 posições)</li>
+                        <li>• Mangos ergonômicos</li>
+                        <li>• Seletores ambidestros</li>
+                    </ul>
+                </div>
+
+                <!-- Modificação 4 -->
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="zap"></i></div>
+                    <h4 class="card-title-tactical">Sistemas de Iluminação</h4>
+                    <p class="text-zinc-400 mb-4">Dispositivos para operações em baixa luminosidade e tática noturna.
+                    </p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• Lanternas táticas (SureFire, Streamlight)</li>
+                        <li>• Lasers infravermelhos (IR)</li>
+                        <li>• Miras noturnas (PVS-14)</li>
+                        <li>• Flashlights montadas em trilhos</li>
+                    </ul>
+                </div>
+
+                <!-- Modificação 5 -->
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="volume-x"></i></div>
+                    <h4 class="card-title-tactical">Supressores e Compensadores</h4>
+                    <p class="text-zinc-400 mb-4">Sistemas para controle de ruído, flash e recuo da arma.</p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• Supressores acústicos (silenciadores)</li>
+                        <li>• Compensadores de recuo</li>
+                        <li>• Brake de boca</li>
+                        <li>• Redução de flash</li>
+                    </ul>
+                </div>
+
+                <!-- Modificação 6 -->
+                <div class="card-tactical card-tactical-hover group">
+                    <div class="card-icon-wrapper"><i data-lucide="box"></i></div>
+                    <h4 class="card-title-tactical">Sistemas de Transporte</h4>
+                    <p class="text-zinc-400 mb-4">Trilhos e acessórios de montagem para expandir capacidades.</p>
+                    <ul class="text-zinc-400 space-y-2 text-sm">
+                        <li>• Trilhos Picatinny (MIL-STD-1913)</li>
+                        <li>• Alças e pernos de montagem</li>
+                        <li>• Quadro tático (Rail Systems)</li>
+                        <li>• Suportes para bipés</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟦 8. FABRICANTES E MARCAS -->
+    <section id="manufacturers" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-sm font-bold text-[#c2a27b] uppercase tracking-[0.3em] mb-4">Indústria</h2>
+            <h3 class="text-4xl font-black text-center mb-16 uppercase italic">Principais Fabricantes e Marcas</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 blur-group">
+                <!-- Fabricante 1 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">Colt Manufacturing
+                    </h4>
+                    <p class="text-zinc-400 mb-4">Original fabricante do AR-15 desde 1959 e fornecedor oficial do M16/M4
+                        para o Exército dos EUA.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> Connecticut, EUA</p>
+                        <p><strong>Especialidade:</strong> Fuzis militares e civis AR-15</p>
+                        <p><strong>Modelos icônicos:</strong> M16A2, M4A1, M16A4</p>
+                    </div>
+                </div>
+
+                <!-- Fabricante 2 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">Daniel Defense</h4>
+                    <p class="text-zinc-400 mb-4">Líder na indústria AM com tecnologia proprietária e precisão superior.
+                        Armamento de elite para operações especiais.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> Geórgia, EUA</p>
+                        <p><strong>Especialidade:</strong> AR-15 high-end para duty tático</p>
+                        <p><strong>Modelos populares:</strong> DDM4, DD5</p>
+                    </div>
+                </div>
+
+                <!-- Fabricante 3 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">Bravo Company
+                        Manufacturing</h4>
+                    <p class="text-zinc-400 mb-4">Fabricante premium americana conhecida por qualidade excepcional e
+                        customização avançada.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> Wisconsin, EUA</p>
+                        <p><strong>Especialidade:</strong> AR-15 customizados e componentes</p>
+                        <p><strong>Destaque:</strong> MCMR™ Rail System proprietário</p>
+                    </div>
+                </div>
+
+                <!-- Fabricante 4 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">FN SCAR / FNH USA
+                    </h4>
+                    <p class="text-zinc-400 mb-4">Produtora belga com tecnologia avançada, fornecedora para forças
+                        especiais globais.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> Delaware, EUA / Bélgica</p>
+                        <p><strong>Especialidade:</strong> SCAR (variante AR-based), FN15</p>
+                        <p><strong>Uso:</strong> Operações especiais US SOCOM</p>
+                    </div>
+                </div>
+
+                <!-- Fabricante 5 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">Sig Sauer</h4>
+                    <p class="text-zinc-400 mb-4">Fabricante suíça inovadora produzindo AR-15 de alta qualidade com
+                        soluções de nitreto.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> New Hampshire, EUA</p>
+                        <p><strong>Especialidade:</strong> MCX Spear, SIG716</p>
+                        <p><strong>Inovação:</strong> Tecnologia de nitreto proprietária</p>
+                    </div>
+                </div>
+
+                <!-- Fabricante 6 -->
+                <div
+                    class="p-8 bg-zinc-900/50 border border-zinc-800 rounded-xl hover:border-[#c2a27b] hover:scale-105 transition-all">
+                    <h4 class="text-2xl font-black mb-3 text-[#c2a27b] uppercase tracking-tighter">Aero Precision / IWI
+                    </h4>
+                    <p class="text-zinc-400 mb-4">Fabricante americana de componentes premium e AR-15 completos com
+                        precisão de match-grade.</p>
+                    <div class="text-sm text-zinc-500 space-y-1">
+                        <p><strong>Localização:</strong> Washington, EUA</p>
+                        <p><strong>Especialidade:</strong> Componentes precisos, uppers</p>
+                        <p><strong>Destaque:</strong> Tolerâncias ultra-apertadas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acessórios Principais -->
+            <div class="mt-16 pt-16 border-t border-zinc-800">
+                <h3 class="text-3xl font-black mb-8 text-center uppercase italic">Marcas Líderes em Acessórios</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 blur-group">
+                    <!-- Ópticas -->
+                    <div
+                        class="p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-[#c2a27b] hover:scale-105 transition-all">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="eye" class="w-4 h-4 text-[#c2a27b]"></i>
+                            <h5 class="font-black text-[#c2a27b] uppercase text-sm tracking-widest">ÓPTICAS</h5>
+                        </div>
+                        <ul class="text-zinc-400 text-sm space-y-2">
+                            <li>• Aimpoint AB</li>
+                            <li>• EOTech</li>
+                            <li>• Leupold</li>
+                            <li>• Vortex Optics</li>
+                            <li>• Nightforce</li>
+                            <li>• Trijicon ACOG</li>
+                        </ul>
+                    </div>
+
+                    <!-- Iluminação -->
+                    <div
+                        class="p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-[#c2a27b] hover:scale-105 transition-all">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="zap" class="w-4 h-4 text-[#c2a27b]"></i>
+                            <h5 class="font-black text-[#c2a27b] uppercase text-sm tracking-widest">ILUMINAÇÃO</h5>
+                        </div>
+                        <ul class="text-zinc-400 text-sm space-y-2">
+                            <li>• SureFire</li>
+                            <li>• Streamlight</li>
+                            <li>• Inforce APL</li>
+                            <li>• Fenix</li>
+                            <li>• Pelican</li>
+                            <li>• Roscovite</li>
+                        </ul>
+                    </div>
+
+                    <!-- Supressores -->
+                    <div
+                        class="p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-[#c2a27b] hover:scale-105 transition-all">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="volume-x" class="w-4 h-4 text-[#c2a27b]"></i>
+                            <h5 class="font-black text-[#c2a27b] uppercase text-sm tracking-widest">SUPRESSORES</h5>
+                        </div>
+                        <ul class="text-zinc-400 text-sm space-y-2">
+                            <li>• SureFire SOCOM</li>
+                            <li>• Dead Air Armament</li>
+                            <li>• KeyMo</li>
+                            <li>• YHM Resonator</li>
+                            <li>• Surefire RYDER</li>
+                            <li>• Silencerco Chimera</li>
+                        </ul>
+                    </div>
+
+                    <!-- Componentes -->
+                    <div
+                        class="p-6 bg-zinc-900 border border-zinc-800 rounded-lg hover:border-[#c2a27b] hover:scale-105 transition-all">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="cpu" class="w-4 h-4 text-[#c2a27b]"></i>
+                            <h5 class="font-black text-[#c2a27b] uppercase text-sm tracking-widest">COMPONENTES</h5>
+                        </div>
+                        <ul class="text-zinc-400 text-sm space-y-2">
+                            <li>• Geissele Automatics</li>
+                            <li>• BCM Gunfighter</li>
+                            <li>• VLTOR</li>
+                            <li>• Midwest Industries</li>
+                            <li>• Magpul</li>
+                            <li>• LaRue Tactical</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🟧 9. GALERIA (CARROSSEL) -->
+    <section id="gallery" class="py-24 px-6 bg-zinc-950 overflow-hidden">
+        <div class="max-w-7xl mx-auto relative group">
+            <h2 class="text-3xl font-bold mb-12 text-center uppercase italic">Arsenal Visual</h2>
+
+            <!-- Contêiner do Carrossel -->
+            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-8 scroll-smooth">
+                <!-- Slide 1 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/m4a1.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Ângulo Tático M4A1</h4>
+                            <p class="text-zinc-400 text-sm">Configuração curta para operações urbanas.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/thumb-1920-303642.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Precisão em Stand</h4>
+                            <p class="text-zinc-400 text-sm">Ajuste de ótica em ambiente controlado.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/thumb-1920-673143.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Detalhe Ergonomia</h4>
+                            <p class="text-zinc-400 text-sm">Foco nos pontos de contato do operador.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/ar15_front.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Perfil Operacional</h4>
+                            <p class="text-zinc-400 text-sm">Visão frontal completa com acessórios de iluminação.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 5 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/thumb-1920-633389.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Mecânica Exposta</h4>
+                            <p class="text-zinc-400 text-sm">Detalhe do conjunto do ferrolho e janela de ejeção.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 6 -->
+                <div class="min-w-full md:min-w-[70%] lg:min-w-[50%] snap-center">
+                    <div class="relative aspect-video rounded-2xl overflow-hidden border border-zinc-800 tactical-card">
+                        <img src="assets/img/thumb-1920-627194.jpg" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/90 to-transparent">
+                            <h4 class="text-white font-black text-xl uppercase italic">Herança M16</h4>
+                            <p class="text-zinc-400 text-sm">Configuração clássica de cano longo para precisão a
+                                distância.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Navegação -->
+            <button id="prev"
+                class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 p-4 rounded-full text-[#c2a27b] border border-[#c2a27b]/30 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="next"
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 p-4 rounded-full text-[#c2a27b] border border-[#c2a27b]/30 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ⬛ 10. FOOTER -->
+    <footer class="bg-black py-16 px-6 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-zinc-500 text-sm">&copy; 2026 AR-15 Showcase. Fins educacionais e históricos.</div>
+            <div class="flex gap-6 text-zinc-500 text-sm font-bold uppercase tracking-tighter">
+                <a href="#" class="hover:text-[#c2a27b] transition-colors">Termos</a>
+                <a href="#" class="hover:text-[#c2a27b] transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-[#c2a27b] transition-colors">Documentação</a>
+            </div>
+        </div>
+        <div
+            class="mt-8 text-center text-[10px] text-zinc-700 uppercase tracking-[0.4em] flex justify-center items-center gap-4">
+            <a href="https://github.com/John-Cristopher" target="_blank"
+                class="hover:text-[#c2a27b] transition-colors">GitHub</a>
+            <span class="w-1 h-1 bg-zinc-800 rounded-full"></span>
+            <a href="https://vercel.com/john-cristophers-projects" target="_blank"
+                class="hover:text-[#c2a27b] transition-colors">Vercel</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
